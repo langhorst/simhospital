@@ -2,6 +2,10 @@ module github.com/google/simhospital
 
 go 1.26.0
 
+// Since Go 1.24, math/rand.Seed is a no-op by default. Many tests call
+// rand.Seed(1) to get repeatable results, so keep Seed working.
+godebug randseednop=0
+
 require (
 	cloud.google.com/go/storage v1.72.0
 	github.com/google/fhir/go v0.7.4
