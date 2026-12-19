@@ -647,7 +647,7 @@ func parseValue(input Token, c *Context, v reflect.Value) error {
 	case reflect.Struct:
 		return parseCompositeValue(input, c, v)
 	default:
-		panic("Unexpected kind: " + string(v.Kind()) + " type: " + v.Type().Name()) // Implies a bug in the parser.
+		panic("Unexpected kind: " + v.Kind().String() + " type: " + v.Type().Name()) // Implies a bug in the parser.
 	}
 }
 
@@ -818,7 +818,7 @@ func marshalValue(v reflect.Value, c *Context) ([]byte, error) {
 		return marshalRepeatedValue(v, c)
 	default:
 		// Implies a bug in the marshaller.
-		panic("Unexpected kind: " + string(v.Kind()) + " type: " + v.Type().Name())
+		panic("Unexpected kind: " + v.Kind().String() + " type: " + v.Type().Name())
 	}
 }
 

@@ -17,15 +17,13 @@ package main
 import (
 	"context"
 	"flag"
-	"os"
-	"path"
 	"testing"
 
 	"github.com/google/simhospital/pkg/test"
 )
 
 var (
-	base = path.Join(currentDir())
+	base = test.RootDir()
 	// These tests use the default value of the flags, which point to configuration files.
 	// testDep is a dummy variable that points to the test library that loads those files for testing.
 	testDep = test.Prod
@@ -48,9 +46,4 @@ func TestRunner(t *testing.T) {
 	if _, err := createRunner(ctx); err != nil {
 		t.Errorf("createRunner(local_path=%v) failed with %v", base, err)
 	}
-}
-
-func currentDir() string {
-	dir, _ := os.Getwd()
-	return dir
 }

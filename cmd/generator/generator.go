@@ -1124,7 +1124,7 @@ func (p *Printer) P(format string, a ...interface{}) error {
 	if strings.HasPrefix(format, "// ") {
 		format = "//" + strings.Repeat(" ", int(p.commentIndent)+1) + format[3:]
 	}
-	if _, err = fmt.Fprintf(p.w, strings.Repeat("\t", int(p.codeIndent))); err != nil {
+	if _, err = fmt.Fprint(p.w, strings.Repeat("\t", int(p.codeIndent))); err != nil {
 		return err
 	}
 

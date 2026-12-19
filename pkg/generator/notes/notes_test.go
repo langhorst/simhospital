@@ -365,7 +365,7 @@ func TestRandomInvalidContentTypeError(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			got, err := g.RandomDocumentForClinicalNote(ctx, tt.pathway, nil, time.Time{})
 			if err == nil {
-				t.Errorf("g.RandomDocumentForClinicalNote(%q) = %v, %v; want <nil>, error", tt.pathway, got, err)
+				t.Errorf("g.RandomDocumentForClinicalNote(%+v) = %v, %v; want <nil>, error", tt.pathway, got, err)
 			}
 		})
 	}

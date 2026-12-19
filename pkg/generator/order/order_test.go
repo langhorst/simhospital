@@ -840,7 +840,7 @@ func TestSetResultsSetValueType(t *testing.T) {
 				t.Fatalf("SetResults(%+v, %+v, %+v) failed with %v", tc.order, tc.pathwayR, eventTime, err)
 			}
 			if diff := cmp.Diff(tc.want, got.Results[0]); diff != "" {
-				t.Errorf("SetResults(%+v, %+v, %+v) got Result diff (-want, +got):\n%s", diff)
+				t.Errorf("SetResults() got Result diff (-want, +got):\n%s", diff)
 			}
 		})
 	}

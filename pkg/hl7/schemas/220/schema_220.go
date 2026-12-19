@@ -1,3 +1,8 @@
+//go:build ignore
+
+// Reference-only schema: it is not compiled on its own because it needs the
+// data types in pkg/hl7. See pkg/hl7/schemas/README.md.
+
 // Copyright 2023 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");

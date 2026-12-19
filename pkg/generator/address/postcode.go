@@ -32,7 +32,7 @@ func postcodeUK() string {
 }
 
 func randomLetter() string {
-	return string(rand.Intn(int('Z')-int('A')) + int('A'))
+	return string(rune(rand.Intn(int('Z')-int('A')) + int('A')))
 }
 
 // postcodeUS returns a random string that matches the format of a US zipcode:
