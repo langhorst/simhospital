@@ -41,35 +41,29 @@ var (
 
 	// Flags that control the data that is generated.
 	localPath              = flag.String("local_path", "", "Absolute path to the directory where Simulated Hospital is located. Set when running locally to use as a prefix to all default paths")
-	locationsFile          = flag.String("locations_file", "configs/hl7_messages/locations.yml", "Path to a YAML file with the definition of locations. This can be a local file or a GCS object.")
-	hardcodedMessagesDir   = flag.String("hardcoded_messages_dir", "configs/hardcoded_messages", "Path to a directory with YAML files that contain hardcoded messages. This directory can be on the local file system or GCS.")
-	hl7ConfigFile          = flag.String("hl7_config_file", "configs/hl7_messages/hl7.yml", "Path to a YAML file with the possible values of HL7 fields related to how the HL7 standard is used. This file can be a local file or a GCS object.")
-	headerConfigFile       = flag.String("header_config_file", "configs/hl7_messages/header.yml", "Path to a YAML file with the configuration for the header of HL7 messages. This file can be a local file or a GCS object.")
-	nounsFile              = flag.String("nouns_file", "configs/hl7_messages/third_party/nouns.txt", "Path to a text file containing english nouns. This file can be a local file or a GCS object.")
-	surnamesFile           = flag.String("surnames_file", "configs/hl7_messages/third_party/surnames.txt", "Path to a text file containing surnames. This file can be a local file or a GCS object.")
-	girlsHistoricNamesFile = flag.String("girls_names", "configs/hl7_messages/third_party/historicname_tcm77-254032-girls.csv", "Path to a CSV file containing historical girls names. This file can be a local file or a GCS object.")
-	boysHistoricNamesFile  = flag.String("boys_names", "configs/hl7_messages/third_party/historicname_tcm77-254032-boys.csv", "Path to a CSV file containing historical boys names. This file can be a local file or a GCS object.")
-	dataConfigFile         = flag.String("data_config_file", "configs/hl7_messages/data.yml", "Path to a YAML file with the configuration for data to populate HL7 fields that are not relevant to the use of the HL7 standard. This file can be a local file or a GCS object.")
-	sampleNotesDir         = flag.String("sample_notes_directory", "configs/hl7_messages/third_party/notes", "Path to a directory with the sample notes. This directory can be on the local file system or GCS.")
-	clinicalNoteTypesFile  = flag.String("clinical_note_types_file", "configs/hl7_messages/third_party/note_types.txt", "Path to a text file with the Clinical Note types. This file can be a local file or a GCS object.")
-	diagnosesFile          = flag.String("diagnoses_file", "configs/hl7_messages/diagnoses.csv", "Path to a CSV file with the diagnoses and how often they occur. This file can be a local file or a GCS object.")
-	proceduresFile         = flag.String("procedures_file", "configs/hl7_messages/procedures.csv", "Path to a CSV file with the procedures and how often they occur. This file can be a local file or a GCS object.")
-	allergiesFile          = flag.String("allergies_file", "configs/hl7_messages/allergies.csv", "Path to a CSV file with the allergies and how often they occur. This file can be a local file or a GCS object.")
-	ethnicityFile          = flag.String("ethnicity_file", "configs/hl7_messages/ethnicity.csv", "Path to a CSV file with the ethnicities and how often they occur. This file can be a local file or a GCS object.")
-	patientClassFile       = flag.String("patient_class_file", "configs/hl7_messages/patient_class.csv", "Path to a CSV file with the patient classes and types and how often they occur. This file can be a local file or a GCS object.")
-	doctorsFile            = flag.String("doctors_file", "configs/hl7_messages/doctors.yml", "Path to a YAML file with the doctors. This file can be a local file or a GCS object.")
-	orderProfilesFile      = flag.String("order_profile_file", "configs/hl7_messages/order_profiles.yml", "Path to a YAML file with the definition of the order profiles. This file can be a local file or a GCS object.")
+	locationsFile          = flag.String("locations_file", "configs/hl7_messages/locations.yml", "Path to a YAML file with the definition of locations.")
+	hardcodedMessagesDir   = flag.String("hardcoded_messages_dir", "configs/hardcoded_messages", "Path to a directory with YAML files that contain hardcoded messages.")
+	hl7ConfigFile          = flag.String("hl7_config_file", "configs/hl7_messages/hl7.yml", "Path to a YAML file with the possible values of HL7 fields related to how the HL7 standard is used.")
+	headerConfigFile       = flag.String("header_config_file", "configs/hl7_messages/header.yml", "Path to a YAML file with the configuration for the header of HL7 messages.")
+	nounsFile              = flag.String("nouns_file", "configs/hl7_messages/third_party/nouns.txt", "Path to a text file containing english nouns.")
+	surnamesFile           = flag.String("surnames_file", "configs/hl7_messages/third_party/surnames.txt", "Path to a text file containing surnames.")
+	girlsHistoricNamesFile = flag.String("girls_names", "configs/hl7_messages/third_party/historicname_tcm77-254032-girls.csv", "Path to a CSV file containing historical girls names.")
+	boysHistoricNamesFile  = flag.String("boys_names", "configs/hl7_messages/third_party/historicname_tcm77-254032-boys.csv", "Path to a CSV file containing historical boys names.")
+	dataConfigFile         = flag.String("data_config_file", "configs/hl7_messages/data.yml", "Path to a YAML file with the configuration for data to populate HL7 fields that are not relevant to the use of the HL7 standard.")
+	sampleNotesDir         = flag.String("sample_notes_directory", "configs/hl7_messages/third_party/notes", "Path to a directory with the sample notes.")
+	clinicalNoteTypesFile  = flag.String("clinical_note_types_file", "configs/hl7_messages/third_party/note_types.txt", "Path to a text file with the Clinical Note types.")
+	diagnosesFile          = flag.String("diagnoses_file", "configs/hl7_messages/diagnoses.csv", "Path to a CSV file with the diagnoses and how often they occur.")
+	proceduresFile         = flag.String("procedures_file", "configs/hl7_messages/procedures.csv", "Path to a CSV file with the procedures and how often they occur.")
+	allergiesFile          = flag.String("allergies_file", "configs/hl7_messages/allergies.csv", "Path to a CSV file with the allergies and how often they occur.")
+	ethnicityFile          = flag.String("ethnicity_file", "configs/hl7_messages/ethnicity.csv", "Path to a CSV file with the ethnicities and how often they occur.")
+	patientClassFile       = flag.String("patient_class_file", "configs/hl7_messages/patient_class.csv", "Path to a CSV file with the patient classes and types and how often they occur.")
+	doctorsFile            = flag.String("doctors_file", "configs/hl7_messages/doctors.yml", "Path to a YAML file with the doctors.")
+	orderProfilesFile      = flag.String("order_profile_file", "configs/hl7_messages/order_profiles.yml", "Path to a YAML file with the definition of the order profiles.")
 
 	// Flags that control resource generation.
-	resourceOutput    = flag.String("resource_output", "stdout", "Where the generated resources will be written: [stdout, file, cloud]")
+	resourceOutput    = flag.String("resource_output", "stdout", "Where the generated resources will be written: [stdout, file]")
 	resourceOutputDir = flag.String("resource_output_dir", "resources", "Path to the output directory for resource files; only relevant if -resource_output=file")
 	resourceFormat    = flag.String("resource_format", "json", "The format in which to generate resources: [json, proto]")
-
-	// Flags for connecting to a Cloud FHIR store.
-	cloudProjectID = flag.String("cloud_project_id", "", "Project ID of the Cloud FHIR store; only relevant if -resource_output=cloud")
-	cloudLocation  = flag.String("cloud_location", "", "Location of the Cloud FHIR store; only relevant if -resource_output=cloud")
-	cloudDataset   = flag.String("cloud_dataset", "", "Dataset of the Cloud FHIR store; only relevant if -resource_output=cloud")
-	cloudDatastore = flag.String("cloud_datastore", "", "Datastore of the Cloud FHIR store; only relevant if -resource_output=cloud")
 
 	// Flags that control the behaviour of Simulated Hospital.
 	sleepFor                 = flag.Duration("sleep_for", time.Second, "How long Simulated Hospital sleeps before checking if any new messages need to be generated")
@@ -89,7 +83,7 @@ var (
 	outputFile            = flag.String("output_file", "messages.out", "File path to write messages if -output=file")
 
 	// Flags that control how pathways run.
-	pathwaysDir        = flag.String("pathways_dir", "configs/pathways", "Path to a directory with YAML files with definitions of pathways. This directory can be on the local file system or GCS.")
+	pathwaysDir        = flag.String("pathways_dir", "configs/pathways", "Path to a directory with YAML files with definitions of pathways.")
 	pathwayManagerType = flag.String("pathway_manager_type", "distribution", "The way pathways are picked to be run. Supported: [distribution, deterministic]")
 	pathwayNames       = flag.String("pathway_names", "", "Comma-separated list of pathway names for pathways to run. If pathway_manager_type=deterministic, this must be specified, and the pathways will be run "+
 		"in this order. If pathway_manager_type=distribution, can include regular expressions, or be empty - if empty, all pathways are included. Pathways that are not included here can still be run from the dashboard.")
@@ -176,13 +170,9 @@ func createRunner(ctx context.Context) (*runner.Hospital, error) {
 			ExcludeNames: exclude,
 		},
 		ResourceArguments: &hospital.ResourceArguments{
-			Output:         *resourceOutput,
-			OutputDir:      *resourceOutputDir,
-			Format:         *resourceFormat,
-			CloudProjectID: *cloudProjectID,
-			CloudLocation:  *cloudLocation,
-			CloudDataset:   *cloudDataset,
-			CloudDatastore: *cloudDatastore,
+			Output:    *resourceOutput,
+			OutputDir: *resourceOutputDir,
+			Format:    *resourceFormat,
 		},
 		SenderArguments: &hospital.SenderArguments{
 			Output:                *output,

@@ -25,7 +25,6 @@ import (
 	"github.com/google/simhospital/pkg/clock"
 	"github.com/google/simhospital/pkg/config"
 	"github.com/google/simhospital/pkg/doctor"
-	"github.com/google/simhospital/pkg/fhir/cloud"
 	"github.com/google/simhospital/pkg/fhir"
 	fhirmarshaller "github.com/google/simhospital/pkg/fhir/marshaller"
 	fhiroutput "github.com/google/simhospital/pkg/fhir/output"
@@ -200,13 +199,6 @@ type ResourceArguments struct {
 	Output    string
 	OutputDir string
 	Format    string
-
-	// Arguments to connect to a Cloud FHIR store.
-	// Only relevant if Output=cloud.
-	CloudProjectID string
-	CloudLocation  string
-	CloudDataset   string
-	CloudDatastore string
 }
 
 // Config contains the configuration for Simulated Hospital.
@@ -414,8 +406,6 @@ func resourceOutput(ctx context.Context, arguments ResourceArguments) (fhir.Outp
 		return &fhiroutput.StdOutput{}, nil
 	case "file":
 		return fhiroutput.NewDirectoryOutput(arguments.OutputDir)
-	case "cloud":
-		return cloud.NewOutput(ctx, arguments.CloudProjectID, arguments.CloudLocation, arguments.CloudDataset, arguments.CloudDatastore)
 	default:
 		return nil, errors.Errorf("unsupported output type %q", arguments.Output)
 	}

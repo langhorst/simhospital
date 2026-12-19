@@ -96,4 +96,12 @@ func TestReadLocalErrors(t *testing.T) {
 	}
 }
 
-// TODO. No tests for reading from GCS as the current testing infrastructure setup doesn't allow for it.
+func TestGCSPathsAreRejected(t *testing.T) {
+	ctx := context.Background()
+	if _, err := Read(ctx, "gs://bucket/file.yml"); err == nil {
+		t.Error("Read(gs://bucket/file.yml) got nil error, want error")
+	}
+	if _, err := List(ctx, "gs://bucket/dir"); err == nil {
+		t.Error("List(gs://bucket/dir) got nil error, want error")
+	}
+}
