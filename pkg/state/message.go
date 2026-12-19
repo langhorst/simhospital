@@ -19,7 +19,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/golang-collections/go-datastructures/queue"
+	"github.com/google/simhospital/pkg/state/queue"
 	"github.com/google/simhospital/pkg/message"
 	"github.com/google/simhospital/pkg/state/persist"
 )

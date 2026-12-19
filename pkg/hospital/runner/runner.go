@@ -25,7 +25,6 @@ import (
 
 	"github.com/pkg/errors"
 	"golang.org/x/sync/errgroup"
-	"github.com/gorilla/mux"
 	"github.com/google/simhospital/pkg/clock"
 	"github.com/google/simhospital/pkg/hospital"
 	"github.com/google/simhospital/pkg/hospital/runner/authentication"
@@ -405,21 +404,27 @@ func (h *Hospital) setupEndpoints() *http.ServeMux {
 	return m
 }
 
-// setupAuthenticatedEndpoints sets up the authenticated endpoints and returns the mux.Router.
+// setupAuthenticatedEndpoints sets up the authenticated endpoints and returns the http.ServeMux.
 // If there are no authenticated endpoints, this method returns nil.
-func (h *Hospital) setupAuthenticatedEndpoints() *mux.Router {
+func (h *Hospital) setupAuthenticatedEndpoints() *http.ServeMux {
 	if len(h.authenticatedEndpoints) == 0 {
 		log.Info("No authenticated endpoints to set up")
 		return nil
 	}
-	r := mux.NewRouter()
+	r := http.NewServeMux()
 	for _, e := range h.authenticatedEndpoints {
 		log.WithField("root_path", h.apiRootPath()).
 			WithField("endpoint", e.Endpoint).
 			WithField("key_is_set", h.authenticatedAPIConfig.APIKey != "").
 			WithField("http_method", e.HTTPMethod).
 			Info("Setting up authenticated endpoint")
-		r.HandleFunc(fmt.Sprintf("/%s/%s", h.apiRootPath(), e.Endpoint), authentication.Middleware(e.Handler, h.authenticatedAPIConfig.APIKey)).Methods(e.HTTPMethod)
+		// The pattern "METHOD /path" only matches requests with that method;
+		// other methods get a 405 Method Not Allowed.
+		pattern := fmt.Sprintf("/%s/%s", h.apiRootPath(), e.Endpoint)
+		if e.HTTPMethod != "" {
+			pattern = e.HTTPMethod + " " + pattern
+		}
+		r.HandleFunc(pattern, authentication.Middleware(e.Handler, h.authenticatedAPIConfig.APIKey))
 	}
 	return r
 }
