@@ -101,12 +101,24 @@ defined with words that are common in clinical settings such as "admission",
 
 ## Quickstart
 
-Prerequisites: install [docker](https://www.docker.com/).
+Prerequisites: install [Go](https://go.dev/dl/). Simulated Hospital builds on
+Linux and macOS, including Apple silicon.
 
-Run the latest version of Simulated Hospital:
+Clone the code and run Simulated Hospital from the repository folder:
 
 ```shell
-docker run --rm -it -p 8000:8000 eu.gcr.io/simhospital-images/simhospital:latest health/simulator
+git clone https://github.com/langhorst/simhospital.git
+cd simhospital
+go run ./cmd/simulator
+```
+
+Then open the dashboard at http://localhost:8000/simulated-hospital/.
+
+Or, with [Docker](https://www.docker.com/):
+
+```shell
+docker build -t simhospital .
+docker run --rm -it -p 8000:8000 simhospital
 ```
 
 Stop the simulator with Ctrl-C.

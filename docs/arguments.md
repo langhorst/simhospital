@@ -31,7 +31,7 @@ You can list all the command-line arguments by appending the `help` argument and
 running Simulated Hospital. For example:
 
 ```shell
-$ docker run --rm -it -p 8000:8000 bazel:simhospital_container_image health/simulator \
+$ docker run --rm -it -p 8000:8000 simhospital health/simulator \
 --help
 ```
 
@@ -80,7 +80,7 @@ for example:
 Here's an example that sets values for these arguments:
 
 ```shell
-$ docker run --rm -it -p 8000:8000 bazel:simhospital_container_image health/simulator \
+$ docker run --rm -it -p 8000:8000 simhospital health/simulator \
 -output mllp \
 -mllp_destination 127.0.0.1:6661
 ```
@@ -156,7 +156,7 @@ mapping the host directory where your `gcloud` credentials are stored so that
 Docker can access them. For example:
 
 ```shell
-$ docker run -v ~/.config/gcloud:/root/.config/gcloud --rm -it -p 8000:8000 bazel:simhospital_container_image health/simulator \
+$ docker run -v ~/.config/gcloud:/root/.config/gcloud --rm -it -p 8000:8000 simhospital health/simulator \
 --resource_output=cloud \
 --cloud_project_id=<PROJECT_ID> \
 --cloud_location=<LOCATION> \
@@ -516,7 +516,7 @@ these arguments to your launch command:
 Here's an example that sets values for these arguments:
 
 ```shell
-$ docker run --rm -it -p 8000:8000 bazel:simhospital_container_image health/simulator \
+$ docker run --rm -it -p 8000:8000 simhospital health/simulator \
 -hl7_timezone Europe/Paris -header_config_file configs/hospital-1/header.yml \
 -hl7_config_file configs/hospital-1/hl7.yml
 ```
@@ -539,7 +539,7 @@ For example, to serve Simulated Hospital from the URL
 `http://localhost:8080/hospital-1/`, launch it with the following command:
 
 ```shell
-$ docker run --rm -it -p 8000:8000 bazel:simhospital_container_image health/simulator \
+$ docker run --rm -it -p 8000:8000 simhospital health/simulator \
 -dashboard_address :8080 -dashboard_uri hospital-1
 ```
 
@@ -552,7 +552,7 @@ To use a different directory for CSS and JavaScript resources, use the
 For example:
 
 ```shell
-$ docker run --rm -it -p 8000:8000 bazel:simhospital_container_image health/simulator \
+$ docker run --rm -it -p 8000:8000 simhospital health/simulator \
 --static_dir site-resources/hospital-1
 ```
 
@@ -588,7 +588,7 @@ to be available for future pathways, consider implementing an
 Here's an example that shows values for these arguments:
 
 ```shell
-$ docker run --rm -it -p 8000:8000 bazel:simhospital_container_image health/simulator \
+$ docker run --rm -it -p 8000:8000 simhospital health/simulator \
 -log_level ERROR -metrics_listen_address :9096 \
 -sleep_for 2s -delete_patients_from_memory true
 ```
