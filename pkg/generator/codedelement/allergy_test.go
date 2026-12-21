@@ -125,17 +125,17 @@ T78.1,Allergy4,23
 	delta := generated / 5
 	for k, got := range typesCount {
 		if want := generated / float64(len(configHL7.Allergy.Types)); math.Abs(float64(got)-float64(want)) >= delta {
-			t.Errorf("typesCount[%q] = %d, want within %.1f of %d", k, got, delta, want)
+			t.Errorf("typesCount[%q] = %d, want within %.1f of %.1f", k, got, delta, want)
 		}
 	}
 	for k, got := range severitiesCount {
 		if want := generated / float64(len(severitiesCount)); math.Abs(float64(got)-float64(want)) >= delta {
-			t.Errorf("severitiesCount[%q] = %d, want within %.1f of %d", k, got, delta, want)
+			t.Errorf("severitiesCount[%q] = %d, want within %.1f of %.1f", k, got, delta, want)
 		}
 	}
 	for k, got := range reactionsCount {
 		if want := generated / float64(len(reactions)); math.Abs(float64(got)-float64(want)) >= delta {
-			t.Errorf("reactionsCount[%q] = %d, want within %.1f of %d", k, got, delta, want)
+			t.Errorf("reactionsCount[%q] = %d, want within %.1f of %.1f", k, got, delta, want)
 		}
 	}
 }

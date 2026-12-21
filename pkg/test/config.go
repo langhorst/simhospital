@@ -18,6 +18,7 @@ package test
 import (
 	"os"
 	"path"
+	"path/filepath"
 
 	"github.com/google/simhospital/pkg/config"
 )
@@ -33,7 +34,7 @@ const (
 )
 
 var (
-	base = path.Join(currentDir())
+	base = RootDir()
 
 	// testConfigDir is the directory for test files for testing.
 	testConfigDir = path.Join(base, "pkg", "test", "data")
@@ -148,7 +149,21 @@ var (
 	}
 )
 
-func currentDir() string {
-	dir, _ := os.Getwd()
-	return dir
+// RootDir returns the root of the repository, which is where the configuration
+// and test data files live. "go test" runs each test in its package's directory,
+// so this walks up from the working directory until it finds go.mod. If no go.mod
+// is found, it returns the working directory.
+func RootDir() string {
+	wd, err := os.Getwd()
+	if err != nil {
+		return ""
+	}
+	for dir := wd; ; dir = filepath.Dir(dir) {
+		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+			return dir
+		}
+		if parent := filepath.Dir(dir); parent == dir {
+			return wd
+		}
+	}
 }

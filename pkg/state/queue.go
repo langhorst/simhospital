@@ -17,7 +17,7 @@ package state
 import (
 	"sync"
 
-	"github.com/golang-collections/go-datastructures/queue"
+	"github.com/google/simhospital/pkg/state/queue"
 	"github.com/pkg/errors"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/google/simhospital/pkg/state/persist"

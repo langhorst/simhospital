@@ -22,7 +22,6 @@ import (
 	"net/http/pprof"
 
 	"github.com/pkg/errors"
-	"golang.org/x/net/trace"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
@@ -38,20 +37,11 @@ func ListenAndServeMetrics(ctx context.Context, address string) error {
 }
 
 // serveMetrics initialises a new HTTP Server using the provided TCP listener with handlers for
-// /metrics, /debug/requests, /debug/events and /debug/pprof.
+// /metrics and /debug/pprof.
 func serveMetrics(ctx context.Context, lis net.Listener) error {
 	s := http.NewServeMux()
 	s.Handle("/metrics", promhttp.Handler())
 
-	// Endpoints displaying RPC histograms and traces.
-	s.HandleFunc("/debug/requests", func(w http.ResponseWriter, req *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		trace.Render(w, req, false)
-	})
-	s.HandleFunc("/debug/events", func(w http.ResponseWriter, req *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		trace.RenderEvents(w, req, false)
-	})
 	s.HandleFunc("/debug/pprof/", pprof.Index)
 	s.HandleFunc("/debug/pprof/cmdline", pprof.Cmdline)
 	s.HandleFunc("/debug/pprof/profile", pprof.Profile)

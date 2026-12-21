@@ -194,7 +194,7 @@ func (m Manager) buildMessage(msg string, p *ir.PatientInfo, t time.Time) (*mess
 	msg = strings.Replace(msg, pv1SegmentPlaceholder, pv1, 1)
 	d, err := message.ToHL7Date(t)
 	if err != nil {
-		return nil, errors.Wrapf(err, "cannot convert %t to HL7 date", t)
+		return nil, errors.Wrapf(err, "cannot convert %v to HL7 date", t)
 	}
 	msg = fmt.Sprintf(msg, d, m.generator.NewMessageControlID())
 

@@ -39,7 +39,7 @@ messages. They have been generated with the following command:
 ```shell
 LOCAL_DIR=<absolute path to your local dir with Simulated Hospital, e.g. /tmp/simulated_hospital>
 
-bazel run //cmd/simulator:simulator -- \
+go run ./cmd/simulator \
   --local_path=${LOCAL_DIR} \
   --pathways_per_hour=3600 \
   --output=file \

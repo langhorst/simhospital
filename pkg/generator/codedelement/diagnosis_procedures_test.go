@@ -168,7 +168,7 @@ P04.1,Procedure4,1
 			delta := runs / 5
 			for k, got := range typesCount {
 				if want := runs / float64(len(tc.wantTypes)); math.Abs(float64(got)-float64(want)) >= delta {
-					t.Errorf("typesCount[%q] = %d, want within %.1f of %d", k, got, delta, want)
+					t.Errorf("typesCount[%q] = %d, want within %.1f of %.1f", k, got, delta, want)
 				}
 			}
 		})
@@ -247,7 +247,7 @@ func TestDiagOrProcGenerator_Random_EmptyFile_NoDate(t *testing.T) {
 			delta := runs / 5
 			for k, got := range typesCount {
 				if want := runs / float64(len(tc.wantTypes)); math.Abs(float64(got)-float64(want)) >= delta {
-					t.Errorf("typesCount[%q] = %d, want within %.1f of %d", k, got, delta, want)
+					t.Errorf("typesCount[%q] = %d, want within %.1f of %.1f", k, got, delta, want)
 				}
 			}
 		})

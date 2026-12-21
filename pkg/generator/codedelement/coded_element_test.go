@@ -31,7 +31,7 @@ func TestSimpleDateGenerator(t *testing.T) {
 	for i := 0; i < 100; i++ {
 		got := sdg.Random(now)
 		if got.After(now) || got.Before(oneYearAgo) {
-			t.Errorf("sdg.Random(%v)=%v, want between (%v, %v)", now, oneYearAgo, now)
+			t.Errorf("sdg.Random(%v)=%v, want between (%v, %v)", now, got, oneYearAgo, now)
 		}
 	}
 }

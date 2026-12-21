@@ -12,24 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package files supports reading and writing files from local directories or GCS.
+// Package files supports reading files from local directories.
 package files
 
 import (
 	"context"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path"
 	"strings"
-
-	"cloud.google.com/go/storage"
-	"google.golang.org/api/iterator"
 )
 
+// gcsBucketPrefix is the prefix of Google Cloud Storage paths, which are no
+// longer supported. It is kept to give a clear error for old configurations.
 const gcsBucketPrefix = "gs://"
 
-// File represents a file, either local or remote.
+// File represents a file.
 type File interface {
 	Read(ctx context.Context) ([]byte, error)
 	Name() string
@@ -37,105 +35,39 @@ type File interface {
 }
 
 // List lists files in the directory specified by the path.
-func List(ctx context.Context, path string) ([]File, error) {
-	if strings.HasPrefix(path, gcsBucketPrefix) {
-		return listGCSFiles(ctx, path)
+func List(_ context.Context, path string) ([]File, error) {
+	if err := checkNotGCS(path); err != nil {
+		return nil, err
 	}
 	return listLocalFiles(path)
 }
 
 // Read reads the file specified by the path.
-func Read(ctx context.Context, path string) ([]byte, error) {
-	if strings.HasPrefix(path, gcsBucketPrefix) {
-		return readGCSFile(ctx, path)
+func Read(_ context.Context, path string) ([]byte, error) {
+	if err := checkNotGCS(path); err != nil {
+		return nil, err
 	}
 	return readLocalFile(path)
 }
 
-func readGCSFile(ctx context.Context, path string) ([]byte, error) {
-	f, err := listGCSFiles(ctx, path)
-	if err != nil {
-		return nil, err
+func checkNotGCS(path string) error {
+	if strings.HasPrefix(path, gcsBucketPrefix) {
+		return fmt.Errorf("cannot read %s: Google Cloud Storage paths are not supported; use a local path", path)
 	}
-	if len(f) != 1 {
-		return nil, fmt.Errorf("%s does not identify a file", path)
-	}
-	return f[0].Read(ctx)
-}
-
-func listGCSFiles(ctx context.Context, path string) ([]File, error) {
-	b, prefix, err := parseGCSPath(path)
-	if err != nil {
-		return nil, err
-	}
-	c, err := storage.NewClient(ctx)
-	if err != nil {
-		return nil, err
-	}
-	bucket := c.Bucket(b)
-	it := bucket.Objects(ctx, &storage.Query{Prefix: prefix})
-	var files []File
-	for {
-		attrs, err := it.Next()
-		if err == iterator.Done {
-			break
-		}
-		if err != nil {
-			return nil, err
-		}
-		files = append(files, gcsFile{prefix: prefix, object: bucket.Object(attrs.Name)})
-	}
-	return files, nil
-}
-
-// parseGCSPath accepts a path of the form gs://bucket/path/to/dir and returns
-// ("bucket", "path/to/dir", <error>). A path with just the bucket name is also
-// valid (i.e. gs://bucket)
-func parseGCSPath(path string) (string, string, error) {
-	if !strings.HasPrefix(path, gcsBucketPrefix) {
-		return "", "", fmt.Errorf("GCS path has an invalid format: %s", path)
-	}
-	p := strings.TrimPrefix(path, gcsBucketPrefix)
-	i := strings.Index(p, "/")
-	if i == -1 {
-		return p, "", nil
-	}
-	return p[:i], p[i+1:], nil
-}
-
-type gcsFile struct {
-	prefix string
-	object *storage.ObjectHandle
-}
-
-func (f gcsFile) Name() string {
-	return strings.TrimPrefix(f.object.ObjectName(), fmt.Sprintf("%s/", f.prefix))
-}
-
-func (f gcsFile) FullPath() string {
-	return f.object.ObjectName()
-}
-
-func (f gcsFile) Read(ctx context.Context) ([]byte, error) {
-	r, err := f.object.NewReader(ctx)
-	if err != nil {
-		return nil, err
-	}
-	defer r.Close()
-	return ioutil.ReadAll(r)
+	return nil
 }
 
 func listLocalFiles(path string) ([]File, error) {
-	dirFiles, err := ioutil.ReadDir(path)
+	entries, err := os.ReadDir(path)
 	if err != nil {
 		return nil, err
 	}
 	var files []File
-	for _, f := range dirFiles {
-		if f.IsDir() {
+	for _, e := range entries {
+		if e.IsDir() {
 			continue
 		}
-		files = append(files, localFile{path, f.Name()})
+		files = append(files, localFile{path, e.Name()})
 	}
 	return files, nil
 }
@@ -165,5 +97,5 @@ func readLocalFile(path string) ([]byte, error) {
 	if fi.IsDir() {
 		return nil, fmt.Errorf("can't read local file; %s is a directory", path)
 	}
-	return ioutil.ReadFile(path)
+	return os.ReadFile(path)
 }
